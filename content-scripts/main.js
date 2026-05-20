@@ -1,3 +1,8 @@
+// Cross-browser compatibility for browser API
+if (typeof browser === 'undefined' || typeof browser.runtime === 'undefined') {
+  var browser = chrome;
+}
+
 // Content script: runs in context of web pages
 console.log('Brain Drain content script loaded!');
 

@@ -1,3 +1,8 @@
+// Cross-browser compatibility for browser API
+if (typeof browser === 'undefined' || typeof browser.runtime === 'undefined') {
+  var browser = chrome;
+}
+
 const downloadButtons = document.getElementById('downloadButtons');
 const downloadedUrls = browser.storage.local.get('downloadedUrls').then((result) => {
   for (let url of result.downloadedUrls) {
