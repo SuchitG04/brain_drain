@@ -5,7 +5,7 @@ if (typeof browser === 'undefined' || typeof browser.runtime === 'undefined') {
 
 const downloadButtons = document.getElementById('downloadButtons');
 const downloadedUrls = browser.storage.local.get('downloadedUrls').then((result) => {
-  for (let url of result.downloadedUrls) {
+  for (const url of result.downloadedUrls ?? []) {
     const button = document.createElement('button');
 
     const link = document.createElement('a');
